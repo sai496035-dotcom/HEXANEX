@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Blissful Abodes</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">B</span>
+        <span>Blissful Abodes</span>
+      </a>
+      <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Explore Stays</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <main class="auth-section">
+    <!-- Left Visual Column -->
+    <section class="auth-visual">
+      <img src="images/room-lake-palace.jpg" alt="Heritage lake-view suite in Udaipur" />
+      <div class="auth-visual-content">
+        <span class="eyebrow" style="color: #f0d0a8;">Welcome Home</span>
+        <h2>Your private sanctuary awaits.</h2>
+        <p style="color: rgba(250, 247, 242, 0.85);">
+          Sign in to reserve curated suites, manage upcoming itineraries, share guest reviews,
+          or oversee properties from the Blissful Abodes dashboard.
+        </p>
+      </div>
+    </section>
+
+    <!-- Right Form Panel -->
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <div id="auth-alert"></div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="form-stack" novalidate>
+          <div class="field-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" class="field-control" placeholder="you@example.com" required />
+          </div>
+          <div class="field-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" class="field-control" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="login-submit-btn">Sign In</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="form-stack" style="display: none;" novalidate>
+          <div class="field-group">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" class="field-control" placeholder="e.g., Priya Nair" required />
+          </div>
+          <div class="field-group">
+            <label for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" class="field-control" placeholder="you@example.com" required />
+          </div>
+          <div class="field-group">
+            <label for="reg-phone">Phone Number (Optional)</label>
+            <input type="tel" id="reg-phone" class="field-control" placeholder="+91 98765 43210" />
+          </div>
+          <div class="field-group">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" class="field-control" placeholder="At least 6 characters" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="register-submit-btn">Create Account</button>
+        </form>
+
+        <!-- Quick Demo Login Helpers -->
+        <div class="demo-creds">
+          <strong>Quick Demo Accounts:</strong>
+          <div>Guest: <code>guest@blissfulabodes.com</code> / <code>Guest@123</code></div>
+          <div>Admin: <code>admin@blissfulabodes.com</code> / <code>Admin@123</code></div>
+          <div class="demo-btns">
+            <button type="button" class="btn btn-outline btn-sm" id="fill-guest-btn">Use Guest Demo</button>
+            <button type="button" class="btn btn-outline btn-sm" id="fill-admin-btn">Use Admin Demo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

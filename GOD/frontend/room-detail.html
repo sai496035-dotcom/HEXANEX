@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suite Details — Blissful Abodes</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">B</span>
+        <span>Blissful Abodes</span>
+      </a>
+      <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html" class="active">Explore Stays</a></li>
+          <li><a href="index.html#experiences">Experiences</a></li>
+          <li><a href="index.html#reviews">Guest Notes</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="padding-top: 24px;">
+      <a href="rooms.html" style="font-size: 0.9rem; color: var(--brand-primary); font-weight: 600;">← Back to all stays</a>
+    </div>
+
+    <div id="room-loading" style="padding: 64px 0; text-align: center; color: var(--text-secondary);">
+      Loading abode details...
+    </div>
+
+    <div class="detail-layout" id="room-detail-container" style="display: none;">
+      <!-- Left Column: Photos, Story, Amenities, Reviews -->
+      <div>
+        <div class="detail-hero-img">
+          <img id="detail-image" src="" alt="" />
+        </div>
+
+        <span class="eyebrow" id="detail-location"></span>
+        <h1 id="detail-title" style="font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 6px;"></h1>
+        <p id="detail-property" style="color: var(--text-secondary); margin-bottom: 18px; font-weight: 500;"></p>
+
+        <div class="room-meta" style="font-size: 0.92rem; margin-bottom: 24px;">
+          <span id="detail-type"></span>
+          <span>·</span>
+          <span id="detail-guests"></span>
+          <span>·</span>
+          <span id="detail-bedrooms"></span>
+          <span>·</span>
+          <span id="detail-size"></span>
+          <span>·</span>
+          <span id="detail-rating" style="color: var(--brand-primary); font-weight: 700;"></span>
+        </div>
+
+        <h2 style="font-size: 1.45rem; margin-bottom: 10px;">About this sanctuary</h2>
+        <p id="detail-description" style="color: var(--text-secondary); line-height: 1.75; margin-bottom: 32px;"></p>
+
+        <h2 style="font-size: 1.45rem;">Curated Amenities</h2>
+        <div class="amenities-grid" id="detail-amenities" style="margin-bottom: 42px;"></div>
+
+        <!-- Reviews Section -->
+        <section style="border-top: 1px solid var(--border-light); padding-top: 32px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+            <h2 style="font-size: 1.45rem;">Guest Reviews</h2>
+            <span id="detail-review-count" style="color: var(--text-muted); font-size: 0.9rem;"></span>
+          </div>
+
+          <div id="room-reviews-list" class="form-stack" style="margin-bottom: 28px;"></div>
+
+          <!-- Add Review Form -->
+          <div class="panel-card">
+            <h3 style="font-size: 1.2rem; margin-bottom: 14px;">Share your experience</h3>
+            <div id="review-login-prompt" style="display:none; color: var(--text-secondary); font-size: 0.92rem;">
+              Please <a href="login.html" style="color: var(--brand-primary); font-weight: 700; text-decoration: underline;">sign in</a> to leave a guest review.
+            </div>
+            <form id="review-form" class="form-stack">
+              <div class="field-group" style="max-width: 180px;">
+                <label for="review-rating">Rating</label>
+                <select id="review-rating" class="field-control" required>
+                  <option value="5">★★★★★ (5)</option>
+                  <option value="4">★★★★☆ (4)</option>
+                  <option value="3">★★★☆☆ (3)</option>
+                  <option value="2">★★☆☆☆ (2)</option>
+                  <option value="1">★☆☆☆☆ (1)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="review-comment">Your Note</label>
+                <textarea id="review-comment" class="field-control" placeholder="What made your stay memorable?" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-outline" style="align-self: flex-start;">Post Review</button>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Sticky Reservation Card -->
+      <aside class="booking-card">
+        <div class="booking-card-price">
+          <div>
+            <span class="amount" id="book-price">₹0</span>
+            <span style="color: var(--text-muted); font-size: 0.88rem;"> / night</span>
+          </div>
+          <span class="status-badge status-confirmed" id="book-availability-badge">Available</span>
+        </div>
+
+        <div id="booking-alert"></div>
+
+        <form id="booking-form" class="form-stack" novalidate>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="book-checkin">Check-in</label>
+              <input type="date" id="book-checkin" class="field-control" required />
+            </div>
+            <div class="field-group">
+              <label for="book-checkout">Check-out</label>
+              <input type="date" id="book-checkout" class="field-control" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="book-guests">Guests</label>
+            <select id="book-guests" class="field-control" required></select>
+          </div>
+
+          <div class="field-group">
+            <label for="book-name">Guest Full Name</label>
+            <input type="text" id="book-name" class="field-control" placeholder="Your full name" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="book-email">Email</label>
+              <input type="email" id="book-email" class="field-control" placeholder="you@example.com" required />
+            </div>
+            <div class="field-group">
+              <label for="book-phone">Phone</label>
+              <input type="tel" id="book-phone" class="field-control" placeholder="+91 98765 43210" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="book-requests">Special Requests (Optional)</label>
+            <textarea id="book-requests" class="field-control" style="min-height: 70px;" placeholder="Early check-in, dietary notes, airport pickup..."></textarea>
+          </div>
+
+          <div class="price-breakdown" id="price-breakdown">
+            <div class="price-row">
+              <span id="breakdown-nights-label">Stay subtotal</span>
+              <span id="breakdown-subtotal">₹0</span>
+            </div>
+            <div class="price-row">
+              <span>Hospitality GST (12%)</span>
+              <span id="breakdown-taxes">₹0</span>
+            </div>
+            <div class="price-row total">
+              <span>Total Amount</span>
+              <span id="breakdown-total">₹0</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="book-submit-btn">
+            Confirm Reservation
+          </button>
+          <p id="booking-signin-note" style="font-size: 0.82rem; text-align: center; color: var(--text-muted);"></p>
+        </form>
+
+        <div id="reserved-ranges-box" class="reserved-notice" style="display: none;"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>&copy; 2026 Blissful Abodes</span>
+        <a href="rooms.html">Explore More Abodes</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/room-detail.js"></script>
+</body>
+</html>

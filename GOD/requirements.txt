@@ -1,0 +1,9 @@
+# Blissful Abodes - Python Dependencies
+Flask==3.1.0
+flask-cors==5.0.1
+pymongo==4.11.2
+python-dotenv==1.0.1
+PyJWT==2.10.1
+Werkzeug==3.1.3
+mongomock==4.3.0
+pytest==8.3.5

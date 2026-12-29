@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blissful Abodes — Curated Boutique Stays &amp; Sanctuaries</title>
+  <meta name="description" content="Discover serene luxury suites, heritage havelis, coastal villas, and mountain chalets across India with Blissful Abodes." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">B</span>
+        <span>Blissful Abodes</span>
+      </a>
+      <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        ☰
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="rooms.html">Explore Stays</a></li>
+          <li><a href="index.html#experiences">Experiences</a></li>
+          <li><a href="index.html#reviews">Guest Notes</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <img src="images/hero-resort.jpg" alt="Serene luxury resort infinity pool at golden hour" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="eyebrow">Curated Boutique Sanctuaries</span>
+        <h1>Stillness, crafted for the unhurried traveler.</h1>
+        <p>
+          Handpicked lake-view palaces, coastal villas, mountain chalets, and forest cottages designed
+          around warm hospitality, quiet architecture, and restorative stays.
+        </p>
+        <div class="hero-buttons">
+          <a href="rooms.html" class="btn btn-accent btn-lg">Explore All Abodes</a>
+          <a href="dashboard.html" class="btn btn-outline-light btn-lg">Manage Bookings</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Availability Search Bar -->
+    <div class="container search-bar-wrap">
+      <form class="search-bar" id="hero-search-form" novalidate>
+        <div class="field-group">
+          <label for="search-city">Destination</label>
+          <select id="search-city" name="city" class="field-control">
+            <option value="">All destinations</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="search-checkin">Check-in</label>
+          <input type="date" id="search-checkin" name="check_in" class="field-control" />
+        </div>
+        <div class="field-group">
+          <label for="search-checkout">Check-out</label>
+          <input type="date" id="search-checkout" name="check_out" class="field-control" />
+        </div>
+        <div class="field-group">
+          <label for="search-guests">Guests</label>
+          <select id="search-guests" name="guests" class="field-control">
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="6">6 Guests</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Check Availability</button>
+      </form>
+    </div>
+
+    <!-- Trust Metrics Strip -->
+    <section class="container">
+      <div class="trust-strip">
+        <div class="trust-item">
+          <strong id="stat-total-rooms">8+</strong>
+          <span>Signature Suites &amp; Villas</span>
+        </div>
+        <div class="trust-item">
+          <strong id="stat-total-cities">6</strong>
+          <span>Serene Destinations</span>
+        </div>
+        <div class="trust-item">
+          <strong>4.9 / 5</strong>
+          <span>Verified Guest Rating</span>
+        </div>
+        <div class="trust-item">
+          <strong>24 / 7</strong>
+          <span>Personal Concierge Care</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Abodes -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Featured Collection</span>
+            <h2>Spaces that linger in memory</h2>
+            <p>Each stay is thoughtfully restored and verified for comfort, privacy, and authentic local charm.</p>
+          </div>
+          <a href="rooms.html" class="btn btn-outline">View All Stays →</a>
+        </div>
+        <div class="rooms-grid" id="featured-rooms-grid">
+          <p style="color: var(--text-muted);">Loading curated stays...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hospitality Pillars -->
+    <section class="section section-subtle" id="experiences">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">The Blissful Promise</span>
+            <h2>Designed around thoughtful simplicity</h2>
+          </div>
+        </div>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-num">01</div>
+            <h3>Instant Booking</h3>
+            <p>Real-time date availability checking prevents double bookings and confirms your sanctuary instantly.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">02</div>
+            <h3>Transparent Pricing</h3>
+            <p>Clear nightly rates with GST calculated upfront on the server—no hidden resort surprises at checkout.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">03</div>
+            <h3>Flexible Changes</h3>
+            <p>Modify stay dates, guest counts, or special requests directly from your personal dashboard anytime.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">04</div>
+            <h3>Warm Concierge</h3>
+            <p>From airport transfers to sunset tea setups, our team tailors every arrival to your pace.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guest Reviews -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Guest Notes</span>
+            <h2>Reflections from recent stays</h2>
+            <p>Honest impressions shared by guests who checked in, slowed down, and felt right at home.</p>
+          </div>
+        </div>
+        <div class="reviews-grid" id="home-reviews-grid">
+          <p style="color: var(--text-muted);">Loading guest notes...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Concierge Inquiry & Newsletter -->
+    <section class="section" id="contact" style="padding-top: 12px;">
+      <div class="container">
+        <div class="concierge-box">
+          <div>
+            <span class="eyebrow" style="color: #f0d0a8;">Private Concierge</span>
+            <h2>Plan an unforgettable escape.</h2>
+            <p>
+              Questions about early check-in, private celebrations, or group bookings? Send a note directly
+              to our team and subscribe for seasonal sanctuary openings.
+            </p>
+            <form id="newsletter-form" class="newsletter-row" novalidate>
+              <input
+                type="email"
+                id="newsletter-email"
+                class="field-control"
+                placeholder="Enter your email for seasonal notes"
+                required
+              />
+              <button type="submit" class="btn btn-accent">Subscribe</button>
+            </form>
+            <p id="newsletter-feedback" style="margin-top:10px; font-size:0.86rem; color:#f0d0a8;"></p>
+          </div>
+
+          <form id="contact-form" class="form-stack" novalidate>
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="contact-name">Your Name</label>
+                <input type="text" id="contact-name" class="field-control" placeholder="Aarav Sharma" required />
+              </div>
+              <div class="field-group">
+                <label for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" class="field-control" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="contact-message">How can we help?</label>
+              <textarea id="contact-message" class="field-control" placeholder="Tell us about your preferred destination, dates, or special occasion..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="background: #f0d0a8; color: #162422;">
+              Send Concierge Note
+            </button>
+            <p id="contact-feedback" style="font-size:0.86rem;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <span class="brand-mark">B</span>
+            <span>Blissful Abodes</span>
+          </a>
+          <p style="font-size: 0.9rem; max-width: 300px;">
+            Curated boutique hotels, heritage residences, and coastal sanctuaries crafted for calm, memorable travel.
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="rooms.html">All Suites &amp; Villas</a></li>
+            <li><a href="rooms.html?city=Udaipur">Udaipur</a></li>
+            <li><a href="rooms.html?city=Goa">Goa</a></li>
+            <li><a href="rooms.html?city=Manali">Manali</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Guest Portal</h4>
+          <ul>
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="login.html?tab=register">Create Account</a></li>
+            <li><a href="dashboard.html">My Bookings Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Concierge</h4>
+          <ul>
+            <li>reservations@blissfulabodes.com</li>
+            <li>+91 98200 11223</li>
+            <li>Daily, 8:00 AM – 10:00 PM IST</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Blissful Abodes. All rights reserved.</span>
+        <span>Built with HTML, CSS, JavaScript, Python (Flask) &amp; MongoDB</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Blissful Abodes</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">B</span>
+        <span>Blissful Abodes</span>
+      </a>
+      <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Explore Stays</a></li>
+          <li><a href="index.html#experiences">Experiences</a></li>
+          <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <main class="container dashboard-shell">
+    <div class="dashboard-top">
+      <div>
+        <span class="eyebrow" id="dash-role-eyebrow">Guest Portal</span>
+        <h1 id="dash-greeting" style="font-size: clamp(1.8rem, 3vw, 2.4rem);">My Dashboard</h1>
+        <p id="dash-subtitle" style="color: var(--text-secondary);">Track reservations, modify stays, and manage your account.</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span id="storage-badge" class="storage-badge">Connecting...</span>
+        <a href="rooms.html" class="btn btn-primary btn-sm">+ Book New Stay</a>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-grid" id="stats-grid"></div>
+
+    <!-- Dashboard Tabs -->
+    <div class="dashboard-tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="bookings">Bookings</button>
+      <button type="button" class="tab-btn" data-tab="rooms" id="tab-rooms-btn" style="display:none;">Manage Rooms</button>
+      <button type="button" class="tab-btn" data-tab="inquiries" id="tab-inquiries-btn" style="display:none;">Inquiries</button>
+      <button type="button" class="tab-btn" data-tab="profile">My Profile</button>
+    </div>
+
+    <!-- Tab 1: Bookings CRUD -->
+    <section id="panel-bookings" class="panel-card">
+      <div class="panel-toolbar">
+        <h2 style="font-size: 1.4rem;" id="bookings-heading">Your Reservations</h2>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <input type="text" id="booking-search" class="field-control" placeholder="Search ref, room, guest..." style="width:220px; padding:8px 12px;" />
+          <select id="booking-status-filter" class="field-control" style="width:160px; padding:8px 12px;">
+            <option value="all">All Statuses</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="pending">Pending</option>
+            <option value="checked_in">Checked In</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Ref &amp; Abode</th>
+              <th>Guest</th>
+              <th>Dates</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-table-body">
+            <tr><td colspan="6" style="text-align:center; padding:32px; color:var(--text-muted);">Loading bookings...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 2: Admin Rooms CRUD -->
+    <section id="panel-rooms" class="panel-card" style="display: none;">
+      <div class="panel-toolbar">
+        <h2 style="font-size: 1.4rem;">Manage Abodes (Rooms &amp; Villas)</h2>
+        <button type="button" class="btn btn-primary btn-sm" id="add-room-btn">+ Add New Abode</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Abode</th>
+              <th>Destination</th>
+              <th>Type</th>
+              <th>Rate / Night</th>
+              <th>Capacity</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="rooms-admin-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 3: Admin Inquiries -->
+    <section id="panel-inquiries" class="panel-card" style="display: none;">
+      <div class="panel-toolbar">
+        <h2 style="font-size: 1.4rem;">Concierge Inquiries &amp; Subscribers</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Message</th>
+              <th>Received</th>
+            </tr>
+          </thead>
+          <tbody id="inquiries-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 4: User Profile -->
+    <section id="panel-profile" class="panel-card" style="display: none; max-width: 580px;">
+      <h2 style="font-size: 1.4rem; margin-bottom: 18px;">Account Settings</h2>
+      <div id="profile-alert"></div>
+      <form id="profile-form" class="form-stack">
+        <div class="field-group">
+          <label for="prof-name">Full Name</label>
+          <input type="text" id="prof-name" class="field-control" required />
+        </div>
+        <div class="field-group">
+          <label for="prof-email">Email Address (Read-only)</label>
+          <input type="email" id="prof-email" class="field-control" disabled />
+        </div>
+        <div class="field-group">
+          <label for="prof-phone">Phone Number</label>
+          <input type="tel" id="prof-phone" class="field-control" placeholder="+91 98765 43210" />
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border-light); margin: 8px 0;" />
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Leave password fields blank if you do not wish to change your password.</p>
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="prof-current-pw">Current Password</label>
+            <input type="password" id="prof-current-pw" class="field-control" />
+          </div>
+          <div class="field-group">
+            <label for="prof-new-pw">New Password</label>
+            <input type="password" id="prof-new-pw" class="field-control" placeholder="Min. 6 characters" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Save Changes</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal: Edit Booking -->
+  <div class="modal-backdrop" id="edit-booking-modal" role="dialog" aria-modal="true" aria-labelledby="edit-booking-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="edit-booking-title">Edit Reservation</h3>
+        <button type="button" class="modal-close" data-close-modal="edit-booking-modal" aria-label="Close modal">×</button>
+      </div>
+      <div id="edit-booking-alert"></div>
+      <form id="edit-booking-form" class="form-stack">
+        <input type="hidden" id="eb-id" />
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="eb-checkin">Check-in Date</label>
+            <input type="date" id="eb-checkin" class="field-control" required />
+          </div>
+          <div class="field-group">
+            <label for="eb-checkout">Check-out Date</label>
+            <input type="date" id="eb-checkout" class="field-control" required />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="eb-guests">Guests</label>
+            <input type="number" id="eb-guests" class="field-control" min="1" max="12" required />
+          </div>
+          <div class="field-group">
+            <label for="eb-phone">Guest Phone</label>
+            <input type="tel" id="eb-phone" class="field-control" />
+          </div>
+        </div>
+        <div class="field-group" id="eb-status-group" style="display: none;">
+          <label for="eb-status">Booking Status (Admin)</label>
+          <select id="eb-status" class="field-control">
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="checked_in">Checked In</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="eb-requests">Special Requests</label>
+          <textarea id="eb-requests" class="field-control"></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+          <button type="button" class="btn btn-outline" data-close-modal="edit-booking-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Room (Admin) -->
+  <div class="modal-backdrop" id="room-modal" role="dialog" aria-modal="true" aria-labelledby="room-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="room-modal-title">Add New Abode</h3>
+        <button type="button" class="modal-close" data-close-modal="room-modal" aria-label="Close modal">×</button>
+      </div>
+      <div id="room-modal-alert"></div>
+      <form id="room-form" class="form-stack">
+        <input type="hidden" id="rm-id" />
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="rm-title">Suite Title</label>
+            <input type="text" id="rm-title" class="field-control" required />
+          </div>
+          <div class="field-group">
+            <label for="rm-property">Property Name</label>
+            <input type="text" id="rm-property" class="field-control" required />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="rm-city">City</label>
+            <input type="text" id="rm-city" class="field-control" required />
+          </div>
+          <div class="field-group">
+            <label for="rm-state">State</label>
+            <input type="text" id="rm-state" class="field-control" required />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="rm-type">Category</label>
+            <select id="rm-type" class="field-control" required>
+              <option value="Suite">Suite</option>
+              <option value="Villa">Villa</option>
+              <option value="Haveli">Haveli</option>
+              <option value="Chalet">Chalet</option>
+              <option value="Cottage">Cottage</option>
+              <option value="Deluxe Room">Deluxe Room</option>
+              <option value="Penthouse">Penthouse</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="rm-price">Price / Night (₹)</label>
+            <input type="number" id="rm-price" class="field-control" min="500" step="100" required />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="rm-guests">Max Guests</label>
+            <input type="number" id="rm-guests" class="field-control" min="1" max="12" value="2" required />
+          </div>
+          <div class="field-group">
+            <label for="rm-bedrooms">Bedrooms</label>
+            <input type="number" id="rm-bedrooms" class="field-control" min="1" max="8" value="1" required />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="rm-size">Size (sq ft)</label>
+            <input type="number" id="rm-size" class="field-control" min="150" value="650" required />
+          </div>
+          <div class="field-group">
+            <label for="rm-image">Image URL</label>
+            <input type="text" id="rm-image" class="field-control" value="/images/room-ocean-suite.jpg" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="rm-amenities">Amenities (comma-separated)</label>
+          <input type="text" id="rm-amenities" class="field-control" placeholder="Pool, Lake View, Breakfast, Wi-Fi" />
+        </div>
+        <div class="field-group">
+          <label for="rm-desc">Full Description</label>
+          <textarea id="rm-desc" class="field-control" required></textarea>
+        </div>
+        <div style="display:flex; gap:20px; align-items:center;">
+          <label style="display:inline-flex; gap:8px; align-items:center; font-size:0.9rem;">
+            <input type="checkbox" id="rm-featured" /> Featured on Home
+          </label>
+          <label style="display:inline-flex; gap:8px; align-items:center; font-size:0.9rem;">
+            <input type="checkbox" id="rm-available" checked /> Available for Booking
+          </label>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+          <button type="button" class="btn btn-outline" data-close-modal="room-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="rm-submit-btn">Save Abode</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>&copy; 2026 Blissful Abodes</span>
+        <a href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
